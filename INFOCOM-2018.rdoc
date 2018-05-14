@@ -8,7 +8,7 @@
 
 = 与Machine Learning相关的文章
 
-* Online Job Scheduling in Distributed Machine Learning Clusters
+*((*Online Job Scheduling in Distributed Machine Learning Clusters*)) 
 这篇论文不是讲用ML的算法来做网络的事情，而是考虑如何在一个分布式ML集群上调度多个ML的Job，主要目标是服务器资源利用最大化和机器学习模型训练时间最小化。目前，使用参数服务器管理参数的机器学习框架最为流行，例如TensorFlow、Petunn等集群框架。引入parameter server的好处是，原来的Worker节点只需负责计算存储， 无需考虑worker之间的直接参数通信交流，worker把需要更新的参数push给parameter server，而parameter server进行参数的整合与管理，之后worker又重新从参数服务器那儿Pull取参数进行下轮计算。Parameter Server通常使用GPU服务器。
 
 对于本文，我关心的是作者使用了一个这样的数学模型，primal-dual，它把作者初始的一个Job调度和资源分配的整数规划问题，一步步地转化为一个等价的具有对偶变量的线性规划问题。 这部分数学，是我想要学习的。 未完待续。。。
