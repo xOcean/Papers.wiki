@@ -8,12 +8,12 @@
 
 = 与Machine Learning相关的文章
 
-* Online Job Scheduling in Distributed Machine Learning Clusters
+Online Job Scheduling in Distributed Machine Learning Clusters
 这篇论文不是讲用ML的算法来做网络的事情，而是考虑如何在一个分布式ML集群上调度多个ML的Job，主要目标是服务器资源利用最大化和机器学习模型训练时间最小化。目前，使用参数服务器管理参数的机器学习框架最为流行，例如TensorFlow、Petunn等集群框架。引入parameter server的好处是，原来的Worker节点只需负责计算存储， 无需考虑worker之间的直接参数通信交流，worker把需要更新的参数push给parameter server，而parameter server进行参数的整合与管理，之后worker又重新从参数服务器那儿Pull取参数进行下轮计算。Parameter Server通常使用GPU服务器。
 
 对于本文，我关心的是作者使用了一个这样的数学模型，primal-dual，它把作者初始的一个Job调度和资源分配的整数规划问题，一步步地转化为一个等价的具有对偶变量的线性规划问题。 这部分数学，是我想要学习的。 未完待续。。。
 
-* Blind, Adaptive and Robust Flow Segmentation in Datacenters
+Blind, Adaptive and Robust Flow Segmentation in Datacenters
 这篇论文讲了一个这样的话题：我们都知道在SDN中交换机和控制器之间有控制信息的交流，其中packet-in、packet-out是主要消息。特别地，本文主要针对packet-in过程，一个新的flow到达交换机，如果该flow在交换机上没有对应的流表项匹配，则该flow就要发送packet-in消息给SDN控制器，并由控制器为该flow安排路由，并发送packet-out消息给路由上的各个switch，这样各个switch就会有该flow的流表项，当一个相同的这样的flow到达时，就能匹配上交换机的流表项了。对于这个过程，本文认为ECMP方式的路由有很大缺陷，原因是把大流安排在一个资源（一般是带宽）受限的路径上，会造成很大的延迟，所以本文想尽可能把更多的大流放到资源非受限的路径上，确切的说，是最大化。
 
 基于这样的想法，最初的packet-in过程就需要做相应的调整了，交换机应该为每个新到的大流packet-in通知控制器，否则该大流重走之前的路径很容易造成堵塞，控制器接收到packet-in消息并为该大流设计合理的路由，这里合理的路由是什么样的不是本文考虑的问题，本文最侧重考虑的是，哪些流需要发起packet-in消息？显然是大流。但什么流是大流什么流是小流，这里涉及的问题是流量的区别和分类，其依据是流量的size大小，那么依据不同的size给流分类型这是通常可做的，但是如果真去这么实现的话，会遇到收敛非常慢，即系统判定一个流属于大流或小流会很耗时。所以，一般采用预估计的方法，那么就需要知道流量size的分布律了，但流量的size分布律发现也会是一个很耗时的过程。
