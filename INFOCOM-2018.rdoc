@@ -21,3 +21,5 @@
 本文的idea正是想要避开获取流量size分布律，采用一个叫Robinson-Monroe type的学习算法，来直接求得哪些流该发packet-in消息给控制器让控制为其设计路由路径，从而最大化更多的大流放到资源非受限的路径上。
 
 本文所涉及的数学知识，包括一开始的泊松随机过程，以及中途要求的马尔可夫决策过程(MDP)，以及Lyapunov drift-plus-penalty (DPP)技术，最后Robinson-Monroe type的学习算法，等等这些随机近似方法，这是我想要学习的内容。。。
+
+===3. When Edge Meets Learning: Adaptive Control for Resource-Constrained Distributed Machine Learning
