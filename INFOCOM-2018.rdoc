@@ -1,4 +1,4 @@
-= Coflow相关文章
+= 与Coflow相关文章
 
 ===1. Online Partial Throughput Maximization for Multi dimensional Coflow
 这篇论文的创新点是：Coflow的一个特点是，所有属于Coflow的flow完成Coflow才算真正完成，所以late flow的Deadline就是Coflow的Deadline。很多场景是，Coflow作为中间数据完成后提供输出数据，输出数据又重新作为下轮计算（通信）的输入数据，例如Spark就有这样的情况。但是作者考虑的是不一定要等Coflow完成得到完整的输出作为下一轮的输入，其实有些时候Coflow的部分flow完成产生一些数据，这部分数据就可以作为下轮计算的输入。这样考虑是有好处的，原因是，如果等待Coflow的所有flow完成，就需要花很长时间（延迟大），但如果只用部分Coflow的flow完成获得的输出数据作为下轮计算的输入数据，虽然计算结果不精确（因为只用了部分上一轮的输出数据），但延迟小，这在有些场景是存在的。例如，Web search。也就是在结果精确度和延迟上做个trade-off。
