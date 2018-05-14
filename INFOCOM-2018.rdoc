@@ -13,3 +13,5 @@
 
 对于本文，我关心的是作者使用了一个这样的数学模型，primal-dual，它把作者初始的一个Job调度和资源分配的整数规划问题，一步步地转化为一个等价的具有对偶变量的线性规划问题。 这部分数学，是我想要学习的。 未完待续。。。
 
+2. Blind, Adaptive and Robust Flow Segmentation in Datacenters
+这篇论文讲了一个这样的话题。我们都知道在SDN中交换机和控制器之间有控制信息的交流，其中packet-in、packet-out很出名。
