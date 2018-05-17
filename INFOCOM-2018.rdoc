@@ -3,7 +3,12 @@
 ===1. Online Partial Throughput Maximization for Multi dimensional Coflow
 这篇论文的创新点是：Coflow的一个特点是，所有属于Coflow的flow完成Coflow才算真正完成，所以late flow的Deadline就是Coflow的Deadline。很多场景是，Coflow作为中间数据完成后提供输出数据，输出数据又重新作为下轮计算（通信）的输入数据，例如Spark就有这样的情况。但是作者考虑的是不一定要等Coflow完成得到完整的输出作为下一轮的输入，其实有些时候Coflow的部分flow完成产生一些数据，这部分数据就可以作为下轮计算的输入。这样考虑是有好处的，原因是，如果等待Coflow的所有flow完成，就需要花很长时间（延迟大），但如果只用部分Coflow的flow完成获得的输出数据作为下轮计算的输入数据，虽然计算结果不精确（因为只用了部分上一轮的输出数据），但延迟小，这在有些场景是存在的。例如，Web search。也就是在结果精确度和延迟上做个trade-off。
 
+===2. Scheduling Coflows of Multi-stage Jobs to Minimize the Total Weighted Job Completion Time
+这篇文章有新观点：以往大家调度Coflow时，往往认为最小化Coflow的平均完成时间就能减小Job的完成时间（一个Job可能包含多个Coflow），然而实际上并非如此，过去的我们都没有深入考虑Coflow之间的依赖关系，一个Job中的Coflow之间往往具有依赖关系，如果我们把Coflow之间的依赖关系考虑进来，则Job的完成时间更会减小。
 
+特别地，作者举了一个动机例子，很经典，很nice，让人不得不觉得作者思考Coflow的依赖对于Job的完成时间减小是必定对的。
+
+之后作者进行了数学模型建立，以及分析其为NP-hard问题，最后用近似解近似算法来求解。近似比为2*M+1，其中M为Machine的个数，我认为这个近似比还是有点高的。 但整体来说，这里面的数学分析过程，是我要学习的内容。。。
 
 
 = 与Machine Learning相关的文章
